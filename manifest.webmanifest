@@ -1,0 +1,14 @@
+{
+  "name": "Anotações Ana Beatriz Cabral",
+  "short_name": "Anotações",
+  "description": "Bloco de notas com lembretes, planos que zeram sozinhos e escanear anotações antigas.",
+  "lang": "pt-BR",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff5f8",
+  "theme_color": "#e84393",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
