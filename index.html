@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="claro">
+<html lang="pt-BR" data-theme="rosa">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#07245e">
+<meta name="theme-color" content="#c2255c">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Anotações">
@@ -12,12 +12,12 @@
 <meta name="description" content="Anotações com lembretes e planos do dia — Ana Beatriz Cabral.">
 <title>Ana Beatriz Cabral — Anotações</title>
 <script>
-/* Tema guardado aplicado antes da primeira pintura. */
+/* Tema rosa é o principal: quem abre pela primeira vez já cai no rosa.
+   Quem já escolheu outro tema mantém a escolha guardada neste aparelho. */
 try{
   var _s = JSON.parse(localStorage.getItem('anotacoes-grupo-cabral-v1') || 'null');
   var _t = _s && _s.tema;
-  var _tema = _t === 'rosa' ? 'rosa'
-    : (_t === 'escuro' || (_t !== 'claro' && window.matchMedia('(prefers-color-scheme: dark)').matches)) ? 'escuro' : 'claro';
+  var _tema = (_t === 'rosa' || _t === 'escuro' || _t === 'claro') ? _t : 'rosa';
   document.documentElement.setAttribute('data-theme', _tema);
 }catch(e){}
 </script>
@@ -543,7 +543,12 @@ html[data-theme="escuro"] body[data-layout="celular"] nav.tabs button[aria-selec
     <div class="panel" id="installPanel">
       <h3><svg class="ic" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
         Baixar aplicativo</h3>
-      <p id="installTexto">Instale na tela inicial para abrir como aplicativo, com ícone próprio e sem precisar do navegador.</p>
+      <div style="display:flex;gap:16px;align-items:center;margin-bottom:14px">
+        <img id="installLogo" src="assets/icon-192.png" alt="Logo do aplicativo: caderninho rosa Ana Beatriz — Bloco de Notas"
+          width="84" height="84" style="border-radius:22px;box-shadow:var(--shadow-sm);flex:none"
+          onerror="this.onerror=null;this.src='icon-192.png'">
+        <p id="installTexto" style="margin:0">Instale na tela inicial para abrir como aplicativo, com esta logo de ícone e sem precisar do navegador.</p>
+      </div>
       <div class="acts">
         <button class="btn btn-brand" id="installBtn" type="button">
           <svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
@@ -865,7 +870,7 @@ $('banner').addEventListener('click', function(ev){
 /* ---------------- Tema e aparelho ---------------- */
 function temaAtual(){
   if(state.tema === 'rosa' || state.tema === 'escuro' || state.tema === 'claro') return state.tema;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro';
+  return 'rosa'; /* rosa é o tema principal/padrão */
 }
 var TEMA_INFO = {
   claro:  { proximo:'rosa',   icone:'heart', rotulo:'Tema dia (branco com azul). Toque para o tema rosa.' },
@@ -1371,7 +1376,7 @@ $('noteForm').addEventListener('submit', function(ev){
 
 /* ---------------- Notificações locais + Web Push ---------------- */
 var swRegistration = null;
-var ICON_PATH = 'data:image/png;base64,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';
+var ICON_PATH = 'assets/icon-192.png';
 function baseServer(){
   return (state.servidor || '').trim().replace(/\/+$/, '');
 }
@@ -1635,24 +1640,34 @@ function ensureServiceWorker(){
     swRegistration = reg; return reg;
   }).catch(function(){ return null; });
 }
+function ligarIcones(base){
+  /* Favicon e ícone do iPhone com a logo do caderninho rosa. */
+  ICON_PATH = base + 'icon-192.png';
+  var icon = document.createElement('link');
+  icon.rel = 'icon'; icon.type = 'image/png'; icon.sizes = '192x192';
+  icon.href = base + 'icon-192.png';
+  document.head.appendChild(icon);
+  var apple = document.createElement('link');
+  apple.rel = 'apple-touch-icon'; apple.sizes = '192x192';
+  apple.href = base + 'icon-192.png';
+  document.head.appendChild(apple);
+  var logo = $('installLogo');
+  if(logo) logo.src = base + 'icon-192.png';
+}
 function prepararInstalacao(){
-  /* Na prévia dentro do Muse não há manifest/sw.js na raiz: pula sem erro.
-     No GitHub Pages, manifest e ícones ficam ao lado do index.html.
-     Só liga o que existir, para não quebrar em outros lugares. */
-  if(/\/spaces\//.test(location.pathname)) return;
+  /* No GitHub Pages, manifest.webmanifest, sw.js, icon-192.png e
+     icon-512.png ficam ao lado do index.html (raiz do repositório) e o
+     manifest aponta para esses ícones — é essa logo que vai para a tela
+     inicial ao baixar/instalar. Na prévia dentro do Muse os mesmos
+     arquivos ficam em assets/, então só o favicon/ícone é ligado de lá. */
+  if(/\/spaces\//.test(location.pathname)){ ligarIcones('assets/'); return; }
   fetch('manifest.webmanifest', { method: 'HEAD' }).then(function(r){
-    if(!r.ok) return;
+    if(!r.ok){ ligarIcones('assets/'); return; }
     var link = document.createElement('link');
     link.rel = 'manifest'; link.href = 'manifest.webmanifest';
     document.head.appendChild(link);
-    ICON_PATH = 'icon.svg';
-    var icon = document.createElement('link');
-    icon.rel = 'icon'; icon.type = 'image/svg+xml'; icon.href = 'icon.svg';
-    document.head.appendChild(icon);
-    var apple = document.createElement('link');
-    apple.rel = 'apple-touch-icon'; apple.href = 'icon.svg';
-    document.head.appendChild(apple);
-  }).catch(function(){});
+    ligarIcones('');
+  }).catch(function(){ ligarIcones('assets/'); });
   ensureServiceWorker();
   if('serviceWorker' in navigator){
     navigator.serviceWorker.addEventListener('message', function(ev){
