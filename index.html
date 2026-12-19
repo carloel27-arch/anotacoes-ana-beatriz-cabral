@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#c2255c">
+<link rel="manifest" href="manifest.webmanifest?v=3">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Anotações">
@@ -1655,16 +1658,16 @@ function ligarIcones(base){
   if(logo) logo.src = base + 'icon-192.png';
 }
 function prepararInstalacao(){
-  /* No GitHub Pages, manifest.webmanifest, sw.js, icon-192.png e
+  /* No GitHub Pages, manifest.webmanifest?v=3, sw.js, icon-192.png e
      icon-512.png ficam ao lado do index.html (raiz do repositório) e o
      manifest aponta para esses ícones — é essa logo que vai para a tela
      inicial ao baixar/instalar. Na prévia dentro do Muse os mesmos
      arquivos ficam em assets/, então só o favicon/ícone é ligado de lá. */
   if(/\/spaces\//.test(location.pathname)){ ligarIcones('assets/'); return; }
-  fetch('manifest.webmanifest', { method: 'HEAD' }).then(function(r){
+  fetch('manifest.webmanifest?v=3', { method: 'HEAD' }).then(function(r){
     if(!r.ok){ ligarIcones('assets/'); return; }
     var link = document.createElement('link');
-    link.rel = 'manifest'; link.href = 'manifest.webmanifest';
+    link.rel = 'manifest'; link.href = 'manifest.webmanifest?v=3';
     document.head.appendChild(link);
     ligarIcones('');
   }).catch(function(){ ligarIcones('assets/'); });

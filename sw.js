@@ -3,7 +3,7 @@
    - Guarda o aplicativo para abrir mesmo sem internet.
    - Recebe o Web Push do servidor de avisos e mostra a notificação
      mesmo com o aplicativo fechado. */
-const CACHE = 'anotacoes-grupo-cabral-v2'; /* v2: logo rosa nova + tema rosa principal */
+const CACHE = 'anotacoes-ana-beatriz-v3'; /* v2: logo rosa nova + tema rosa principal */
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
